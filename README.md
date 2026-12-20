@@ -16,6 +16,7 @@ A step-by-step course to understand how **CI/CD** works in real software teams�
 
 - **Build-It-Yourself Practice Project (Lessons 1 + 2, Docs Only):** [practice-project-safe-ci/README.md](practice-project-safe-ci/README.md) — 6-step mission, quizzes, research guide, hints & review folder *(no solution code given — you build, I check!)*.
 - **Cloud AI PR Review (Gemini / ChatGPT):** [bonus-ai-pr-review/README.md](bonus-ai-pr-review/README.md) — ready-to-use GitHub Actions workflow + zero-dependency Python reviewer with offline `--dry-run` mode.
+- **Full Folder & File Roadmap (Khmer):** [ROADMAP.km.md](ROADMAP.km.md)
 
 ---
 

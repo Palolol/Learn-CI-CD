@@ -16,6 +16,7 @@
 
 - **គម្រោងអនុវត្តសាងសង់ដោយខ្លួនឯង (មេរៀន ១ + ២, មានតែ Docs ជាភាសាខ្មែរ)៖** [practice-project-safe-ci/README.md](practice-project-safe-ci/README.md) — បេសកកម្ម ៦ ជំហាន, quizzes, research guide, hints, daily quiz & ផែនការ ១ ម៉ោង។
 - **Cloud AI PR Review (Gemini / ChatGPT)៖** [README.km.md](bonus-ai-pr-review/README.km.md) ([English](bonus-ai-pr-review/README.md)) — GitHub Actions workflow រួចរាល់សម្រាប់ប្រើ + Python reviewer មាន offline `--dry-run`។
+- **ផែនទីបង្ហាញផ្លូវពេញលេញ (គ្រប់ folder & file)៖** [ROADMAP.km.md](ROADMAP.km.md)
 
 ---
 

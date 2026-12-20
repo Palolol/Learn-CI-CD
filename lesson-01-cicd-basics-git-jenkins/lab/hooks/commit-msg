@@ -1,0 +1,31 @@
+#!/bin/sh
+# Sample Git commit-msg hook (Lesson 1: Automated Commit Message Checking)
+# Enforces Conventional Commits style:
+#   feat: add power function
+#   fix: handle negative input in divide
+#   docs: update Lesson 1 README
+#   test: add edge case tests for multiply
+
+MSG_FILE="$1"
+FIRST_LINE="$(head -n 1 "$MSG_FILE")"
+
+# Allow merge commits created automatically by Git
+case "$FIRST_LINE" in
+    "Merge "*) exit 0 ;;
+esac
+
+PATTERN='^(feat|fix|docs|style|refactor|test|chore)(\(.+\))?: .{3,}'
+
+if ! printf '%s\n' "$FIRST_LINE" | grep -Eq "$PATTERN"; then
+    echo ""
+    echo "[commit-msg] COMMIT BLOCKED: Invalid commit message format."
+    echo "  Got     : $FIRST_LINE"
+    echo "  Expected: <type>(optional-scope): <short description>"
+    echo "  Types   : feat | fix | docs | style | refactor | test | chore"
+    echo "  Example : feat(calculator): add modulo function"
+    echo ""
+    exit 1
+fi
+
+echo "[commit-msg] Commit message format OK."
+exit 0

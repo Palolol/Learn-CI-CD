@@ -1,0 +1,25 @@
+#!/bin/sh
+# Sample Git pre-commit hook (Lesson 1: Automated Commit Checking)
+# Runs BEFORE Git accepts your commit. If any check fails, the commit is blocked.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+LAB_DIR="$REPO_ROOT/lesson-01-cicd-basics-git-jenkins/lab"
+
+echo "[pre-commit] Running Lesson 1 CI checks before commit..."
+
+if [ ! -f "$LAB_DIR/scripts/run_ci_check.py" ]; then
+    echo "[pre-commit] Lesson 1 lab not found at $LAB_DIR — skipping."
+    exit 0
+fi
+
+python3 "$LAB_DIR/scripts/run_ci_check.py"
+STATUS=$?
+
+if [ $STATUS -ne 0 ]; then
+    echo ""
+    echo "[pre-commit] COMMIT BLOCKED! Fix the errors above and try again."
+    exit 1
+fi
+
+echo "[pre-commit] All checks passed. Proceeding with commit."
+exit 0

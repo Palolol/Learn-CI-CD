@@ -1,0 +1,70 @@
+// Lesson 1: Declarative Jenkinsfile Example
+// Shows how Jenkins automates checking every commit / Pull Request before merge.
+//
+// NOTE: This file is placed in lab/ci-configs/ as a learning example.
+// In a real Jenkins project, move it to the root of your repository as `Jenkinsfile`.
+
+pipeline {
+    // Where should Jenkins run these steps? ("any" = any available agent/node)
+    agent any
+
+    // Optional environment variables shared across all stages
+    environment {
+        LAB_DIR = 'lesson-01-cicd-basics-git-jenkins/lab'
+    }
+
+    // Sequential stages — if one stage fails, Jenkins stops and marks the build RED (FAILED)
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Pulling latest code from Git...'
+                checkout scm
+                sh 'git log -1 --oneline'
+            }
+        }
+
+        stage('Lint & Syntax Check') {
+            steps {
+                echo 'Checking Python syntax and code style...'
+                sh "python3 ${LAB_DIR}/scripts/lint_check.py"
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                echo 'Running automated unit tests...'
+                dir("${LAB_DIR}") {
+                    sh 'python3 -m unittest discover -s tests -v'
+                }
+            }
+        }
+
+        // --- TRY IT #6 (Optional Jenkins stage: Smoke Run) ---
+        // In a real Jenkins pipeline, uncomment this stage to run the app after tests pass.
+        // stage('Smoke Run') {
+        //     steps {
+        //         echo 'Running quick smoke check on calculator.py...'
+        //         sh "python3 ${LAB_DIR}/app/calculator.py"
+        //     }
+        // }
+
+        stage('Merge Gate Summary') {
+            steps {
+                echo 'All checks passed! This Pull Request is ready to merge.'
+            }
+        }
+    }
+
+    // Post actions ALWAYS run at the end, no matter whether stages passed or failed
+    post {
+        success {
+            echo 'BUILD SUCCESS: Safe to approve and merge into main!'
+        }
+        failure {
+            echo 'BUILD FAILED: Merge blocked! Please review the console log and fix the errors.'
+        }
+        always {
+            echo 'Pipeline finished.'
+        }
+    }
+}

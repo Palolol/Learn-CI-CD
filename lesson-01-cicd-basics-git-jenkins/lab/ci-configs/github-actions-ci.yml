@@ -1,0 +1,41 @@
+# Lesson 1: Equivalent GitHub Actions Workflow
+# Compare this side-by-side with `Jenkinsfile`!
+# Both tools run the EXACT same commands — only the YAML vs Groovy syntax differs.
+#
+# NOTE: Stored in lab/ci-configs/ as a reference for Lesson 1.
+# To activate it on GitHub later, copy it to `.github/workflows/ci.yml`.
+
+name: Lesson 1 CI Check
+
+# Trigger on every push to main and on every Pull Request targeting main
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Stage 1 - Lint & Syntax Check
+        run: python3 lesson-01-cicd-basics-git-jenkins/lab/scripts/lint_check.py
+
+      - name: Stage 2 - Unit Tests
+        working-directory: lesson-01-cicd-basics-git-jenkins/lab
+        run: python3 -m unittest discover -s tests -v
+
+      # --- TRY IT #6 (Optional GitHub Actions step: Smoke Run) ---
+      # Compare with the matching commented stage in Jenkinsfile!
+      # - name: Stage 3 - Smoke Run
+      #   working-directory: lesson-01-cicd-basics-git-jenkins/lab
+      #   run: python3 app/calculator.py

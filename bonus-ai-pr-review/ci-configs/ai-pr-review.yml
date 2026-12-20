@@ -1,0 +1,55 @@
+# Ready-to-use Cloud AI PR Review Workflow (Gemini or ChatGPT)
+# Runs 100% on GitHub's cloud server (`ubuntu-latest`) — no laptop needed!
+#
+# HOW TO ACTIVATE:
+#   1. Add GEMINI_API_KEY (or OPENAI_API_KEY) in:
+#      GitHub Repo -> Settings -> Secrets and variables -> Actions
+#   2. Copy this file to: .github/workflows/ai-pr-review.yml
+#   3. Open a Pull Request targeting `main` or `develop`!
+
+name: CI + AI Code Review (Gemini / ChatGPT)
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  ci-and-ai-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # Allows posting the AI review as a PR comment
+
+    steps:
+      - name: 1. Checkout repository (with base branch history for git diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 2. Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # "Code first, AI last": run free deterministic checks BEFORE calling an AI API!
+      - name: 3. Run Lesson 1 deterministic checks (Lint + Unit Tests)
+        run: python3 lesson-01-cicd-basics-git-jenkins/lab/scripts/run_ci_check.py
+
+      - name: 4. Extract changed lines (git diff only)
+        run: |
+          git diff "origin/${{ github.base_ref }}...HEAD" > pr_changes.diff
+          wc -c pr_changes.diff
+
+      - name: 5. Run AI PR Review (Gemini by default; switch to openai if preferred)
+        env:
+          # Choose provider: 'gemini' or 'openai'
+          AI_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # --- TRY IT: Add --dry-run below to test without spending API tokens ---
+          # python3 bonus-ai-pr-review/scripts/ai_review.py pr_changes.diff --dry-run
+          python3 bonus-ai-pr-review/scripts/ai_review.py pr_changes.diff --post-comment

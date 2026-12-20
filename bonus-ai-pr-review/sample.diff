@@ -1,0 +1,14 @@
+diff --git a/app/payment_helper.py b/app/payment_helper.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/app/payment_helper.py
+@@ -0,0 +1,11 @@
++def split_bill(total, people):
++    # BUG: missing check when people == 0
++    return total / people
++
++def debug_charge(amount):
++    api_key = "sk-fake-demo-token-123456"
++    breakpoint()
++    return amount

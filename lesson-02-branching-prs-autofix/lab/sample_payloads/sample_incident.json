@@ -1,0 +1,13 @@
+{
+  "alert_name": "TypeError",
+  "env": "dev",
+  "message": "TypeError: Cannot read properties of undefined (reading 'amount')",
+  "log_line": "user_id=u-4421 email=dara.test@example.com ip=10.0.12.88 phone=+855 98 765 432 Bearer demoTokenXYZ999",
+  "events": 6,
+  "users_affected": 3,
+  "unique_ips": 4,
+  "minutes_since_first_seen": 14,
+  "failing_share": 0.12,
+  "cookies": "sid=should-be-dropped",
+  "request_body": { "card": "should-never-appear" }
+}

@@ -1,0 +1,22 @@
+diff --git a/app/orders.py b/app/orders.py
+index 1111111..2222222 100644
+--- a/app/orders.py
++++ b/app/orders.py
+@@ -10,3 +10,5 @@ def get_order_amount(order):
+-    return order["amount"]
++    if order is None:
++        return 0
++    return order.get("amount", 0)
+diff --git a/tests/test_orders.py b/tests/test_orders.py
+index 3333333..4444444 100644
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -1,2 +1,4 @@
++def test_get_order_amount_none():
++    assert get_order_amount(None) == 0
+# --- TRY IT #4 (Trigger Gate 2 deny-list!) ---
+# Uncomment the two lines below (remove the leading `# `) and re-run:
+#   python3 scripts/run_lesson2_checks.py
+# Expected: Gate 2 BLOCKS the PR because payments/ is forbidden!
+# +++ b/payments/checkout.py
+# +charge_amount = 0
